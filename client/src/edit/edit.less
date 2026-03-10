@@ -1,0 +1,139 @@
+//
+//
+//
+.edit-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+
+  .header {
+    // The header-mixin is inherited from styles.less
+    .header-mixin;
+    color: #5d1e1e;
+    background: rgba(255, 206, 161, 0.8);
+    box-shadow: 0px 1px 3px rgba(93, 30, 30, 0.5);
+  }
+
+  .controls {
+    .controls-mixin;
+    width: 220px;
+    .actions {
+      .action.disabled {
+        opacity: 0.5;
+      }
+
+      &.editor-actions {
+        .title {
+          background: rgb(255, 206, 161);
+          border-bottom: 1px solid rgb(191, 150, 112);
+        }
+      }
+    }
+  }
+
+  //
+  // The seismogram map.
+  //
+
+  #edit-map {
+    background: #eee;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+
+    .leaflet-control-zoom {
+      margin-top: 45px;
+    }
+  }
+
+  //
+  // The tool info popup
+  //
+
+  .info {
+    position: absolute;
+    top: 50px;
+    width: 500px;
+    left: 50%;
+    margin-left: -250px;
+    background: white;
+    opacity: 0.95;
+    z-index: 30;
+    border-radius: 3px;
+    box-shadow: 0px 1px 2px #bbb;
+    font-size: 16px;
+    color: #444;
+
+    .close {
+      padding: 10px;
+      float: right;
+      cursor: pointer;
+    }
+
+    .title {
+      padding: 10px;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+
+    .content {
+      padding: 10px;
+      ul {
+        margin: 0;
+      }
+    }
+  }
+
+  //
+  // Styling for segment erasure rectangle
+  //
+
+  // The main rectangle
+  .rectangle-div {
+    position: absolute;
+    background: rgba(255,255,255,0.3);
+    border: 3px dotted white;
+    z-index: 20;
+    cursor: move;
+  }
+
+  // The rectangle knobs
+  .rectangle-knob-div {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border: 1px solid #333;
+    z-index: 20;
+    &.n, &.s {
+      cursor: ns-resize;
+      margin-left: -5px;
+    }
+    &.s {
+      margin-top: -5px;
+    }
+    &.e, &.w {
+      cursor: ew-resize;
+      margin-top: -5px;
+    }
+    &.e {
+      margin-left: -5px;
+    }
+    &.nw, &.se {
+      cursor: nwse-resize;
+    }
+    &.se {
+      margin-left: -5px;
+      margin-top: -5px;
+    }
+    &.ne, &.sw {
+      cursor: nesw-resize;
+    }
+    &.ne {
+      margin-left: -5px;
+    }
+    &.sw {
+      margin-top: -5px;
+    }
+  }
+}
